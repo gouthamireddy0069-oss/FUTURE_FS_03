@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reddy's Boutique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; color: #333; }
+
+    /* NAV */
+    nav { background: #8B1A4A; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    nav h1 { color: white; font-family: 'Playfair Display', serif; font-size: 26px; }
+    nav a { color: white; text-decoration: none; margin-left: 25px; font-size: 15px; transition: color 0.3s; }
+    nav a:hover { color: #FFD700; }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, #8B1A4A, #D4A0B5); color: white; text-align: center; padding: 120px 20px; position: relative; overflow: hidden; }
+    .hero h2 { font-family: 'Playfair Display', serif; font-size: 54px; margin-bottom: 15px; animation: fadeDown 1s ease; }
+    .hero p { font-size: 20px; margin-bottom: 35px; animation: fadeDown 1.2s ease; }
+    .hero button { background: white; color: #8B1A4A; padding: 14px 35px; border: none; font-size: 16px; cursor: pointer; border-radius: 30px; font-weight: 600; transition: all 0.3s; animation: fadeDown 1.4s ease; }
+    .hero button:hover { background: #FFD700; color: #8B1A4A; transform: scale(1.05); }
+
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* SECTIONS */
+    section { padding: 70px 40px; text-align: center; }
+    section h2 { font-family: 'Playfair Display', serif; font-size: 36px; color: #8B1A4A; margin-bottom: 40px; }
+
+    /* ABOUT */
+    .about { background: #fff8fa; }
+    .about p { max-width: 650px; margin: auto; font-size: 17px; line-height: 1.9; color: #555; }
+
+    /* SERVICES */
+    .services-grid { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; }
+    .card { background: white; padding: 35px 25px; border-radius: 15px; width: 220px; box-shadow: 0 5px 20px rgba(139,26,74,0.15); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(139,26,74,0.25); }
+    .card span { font-size: 40px; }
+    .card h3 { color: #8B1A4A; margin: 12px 0 8px; font-size: 18px; }
+    .card p { color: #777; font-size: 14px; }
+
+    /* GALLERY */
+    .gallery-section { background: #fff8fa; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1100px; margin: auto; }
+    .gallery-item { position: relative; border-radius: 15px; overflow: hidden; height: 300px; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item .overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(139,26,74,0.85)); color: white; padding: 20px; font-size: 18px; font-family: 'Playfair Display', serif; transform: translateY(100%); transition: transform 0.3s; }
+    .gallery-item:hover .overlay { transform: translateY(0); }
+
+    /* ORDER FORM */
+    .order-section { background: white; }
+    .order-form { max-width: 550px; margin: auto; background: #fff8fa; padding: 40px; border-radius: 20px; box-shadow: 0 5px 25px rgba(139,26,74,0.1); text-align: left; }
+    .order-form label { display: block; margin-bottom: 5px; color: #8B1A4A; font-weight: 500; font-size: 14px; }
+    .order-form input, .order-form select, .order-form textarea { width: 100%; padding: 12px 15px; margin-bottom: 20px; border: 1px solid #D4A0B5; border-radius: 10px; font-size: 14px; font-family: 'Poppins', sans-serif; outline: none; transition: border 0.3s; }
+    .order-form input:focus, .order-form select:focus, .order-form textarea:focus { border-color: #8B1A4A; }
+    .order-form button { width: 100%; background: #8B1A4A; color: white; padding: 14px; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; transition: background 0.3s; font-family: 'Poppins', sans-serif; }
+    .order-form button:hover { background: #6d1339; }
+
+    /* CONTACT */
+    .contact { background: #fff8fa; }
+    .contact-info { font-size: 17px; color: #555; margin-bottom: 25px; line-height: 2; }
+    .whatsapp-btn { display: inline-block; background: #25D366; color: white; padding: 14px 30px; border-radius: 30px; text-decoration: none; font-size: 16px; font-weight: 500; transition: transform 0.3s; }
+    .whatsapp-btn:hover { transform: scale(1.05); }
+
+    /* FOOTER */
+    footer { background: #8B1A4A; color: white; text-align: center; padding: 25px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h1>👗 Reddy's Boutique</h1>
+  <div>
+    <a href="#about">About</a>
+    <a href="#services">Collections</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#order">Book Order</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h2>Welcome to Reddy's Boutique</h2>
+  <p>Elegant designs crafted with love 💕</p>
+  <button onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Book Your Order</button>
+</div>
+
+<section id="about" class="about">
+  <h2>About Us</h2>
+  <p>Reddy's Boutique is a premium women's clothing store offering the finest sarees, lehengas, dress materials, and custom stitching. We believe every woman deserves to look and feel beautiful. Located in the heart of the city, we serve our customers with love and elegance since 2010.</p>
+</section>
+
+<section id="services">
+  <h2>Our Collections</h2>
+  <div class="services-grid">
+    <div class="card"><span>👗</span><h3>Sarees</h3><p>Silk, cotton, designer sarees for every occasion</p></div>
+    <div class="card"><span>🌸</span><h3>Lehengas</h3><p>Bridal & party wear lehengas</p></div>
+    <div class="card"><span>✂️</span><h3>Stitching</h3><p>Custom stitching with perfect fit</p></div>
+    <div class="card"><span>👚</span><h3>Dress Materials</h3><p>Premium fabrics for all seasons</p></div>
+    <div class="card"><span>💍</span><h3>Bridal Wear</h3><p>Complete bridal collection</p></div>
+    <div class="card"><span>🎀</span><h3>Accessories</h3><p>Matching dupattas & more</p></div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery-section">
+  <h2>Our Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500" alt="Sarees"/>
+      <div class="overlay">Silk Sarees</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500" alt="Lehengas"/>
+      <div class="overlay">Bridal Lehengas</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=500" alt="Designer"/>
+      <div class="overlay">Brider Collection</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500" alt="Bridal"/>
+      <div class="overlay">Designer Wear</div>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="order-section">
+  <h2>Book Your Order</h2>
+  <div class="order-form">
+    <label>Your Name</label>
+    <input type="text" placeholder="Enter your name" />
+    <label>Phone Number</label>
+    <input type="tel" placeholder="+91 XXXXXXXXXX" />
+    <label>Select Item</label>
+    <select>
+      <option>Select Item</option>
+      <option>Saree</option>
+      <option>Lehenga</option>
+      <option>Dress Material</option>
+      <option>Custom Stitching</option>
+      <option>Bridal Wear</option>
+    </select>
+    <label>Preferred Date</label>
+    <input type="date" />
+    <label>Special Request</label>
+    <textarea rows="3" placeholder="Any special requirements..."></textarea>
+    <button onclick="alert('Thank you! We will contact you soon 💕')">Confirm Booking</button>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-info">
+    📍 Your City, Andhra Pradesh<br/>
+    📞 +91 9999999999<br/>
+    🕐 Open: 10 AM – 8 PM (Mon–Sat)
+  </div>
+  <a href="https://wa.me/919999999999" class="whatsapp-btn">💬 WhatsApp Us</a>
+</section>
+
+<footer>
+  <p>© 2026 Reddy's Boutique. Made with 💕 | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
